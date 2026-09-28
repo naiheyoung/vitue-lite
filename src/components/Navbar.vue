@@ -1,5 +1,5 @@
 <template>
-  <nav fixed flex gap-x-3 mt3 right-4 top-4 z-9>
+  <nav backdrop-blur fixed flex gap-x-3 mt3 px2 py1 right-4 rounded-full top-4 z-9>
     <div class="hover:cursor-pointer transition-opacity opacity-0" @click="backToTop()">
       <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
         <path

@@ -1,5 +1,5 @@
 <template>
-  <div text-gray-500>
+  <div class="text-[var(--colors-d)]">
     <div flex justify-center>
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -42,7 +42,7 @@
     </div>
     <p font-italic font-mono>Opinionated Vite Starter Template</p>
     <nav mt3>
-      <RouterLink btn font-mono px3 py1 rounded-sm to="/me">See More</RouterLink>
+      <RouterLink btn font-mono px3 py1 to="/me">See More</RouterLink>
     </nav>
   </div>
 </template>

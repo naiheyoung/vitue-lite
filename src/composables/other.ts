@@ -7,6 +7,11 @@ export function useThemeSwitchAnime(
   delay: number = 750,
   fn?: Function
 ) {
+  if (!document.startViewTransition) {
+    callback()
+    return
+  }
+
   if (!document.getElementById(THEME_SWITCH_STYLE_ID)) {
     const css = `
     ::view-transition-image-pair(root) {

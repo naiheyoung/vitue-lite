@@ -64,6 +64,8 @@
   --font-mono: 'DM Mono', monospace;
   --font-sans: 'DM Sans Variable', monospace;
   --font-code: 'JetBrains Mono Variable', monospace;
+  --theme-foreground: #0a0a0a;
+  --theme-background: #fafafa;
 }
 
 ::selection {
@@ -79,6 +81,9 @@ body,
 }
 
 html.dark {
+  --theme-foreground: #fafafa;
+  --theme-background: #0a0a0a;
+
   background: #121212;
 }
 

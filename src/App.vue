@@ -17,7 +17,7 @@
         :alt="imageMeta.desc || imageMeta.src"
         :src="imageMeta.src" />
       <div
-        class="fixed right-4 bottom-10 bg-black text-yellow/75 px-3 py-1 rounded font-mono"
+        class="fixed right-4 bottom-10 max-sm:bottom-2 bg-black text-yellow/75 px-3 py-1 rounded font-mono"
         v-show="imageMeta.desc"
         v-text="imageMeta.desc"></div>
     </div>
