@@ -164,7 +164,7 @@ html.dark .prose .shiki span.highlighted-word {
 }
 
 .prose mark,
-.prose code:not(.shiki code) {
+.prose code:not(.shiki code, .n) {
   background-color: #fe5a1d;
   border-radius: 3px;
   padding: 1px 3px;
