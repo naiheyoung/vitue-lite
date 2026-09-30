@@ -8,7 +8,15 @@ export default defineConfig({
       code: 'var(--font-code)'
     }
   },
-  safelist: ['whitespace-pre-wrap', 'break-words'],
+  safelist: [
+    'whitespace-pre-wrap',
+    'break-words',
+    'i-vscode-icons:file-type-npm',
+    'i-vscode-icons:file-type-pnpm',
+    'i-vscode-icons:file-type-light-pnpm',
+    'i-vscode-icons:file-type-yarn',
+    'i-vscode-icons:file-type-bun'
+  ],
   shortcuts: [
     [
       'btn',

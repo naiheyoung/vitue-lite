@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     Background: typeof import('./src/components/Background.vue')['default']
+    Installation: typeof import('./src/components/prose/Installation.vue')['default']
     Navbar: typeof import('./src/components/Navbar.vue')['default']
     ProseWrapper: typeof import('./src/components/prose/ProseWrapper.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']

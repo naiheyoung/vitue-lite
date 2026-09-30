@@ -9,7 +9,7 @@ import VueRouter from 'unplugin-vue-router/vite'
 import { defineConfig } from 'vite'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { fromHighlighter } from '@shikijs/markdown-it/core'
-import { highlighter, codeBreakTransformer } from './src/composables/highlighter'
+import { codeBreakTransformer, highlighter } from './src/composables/highlighter'
 import { alert } from '@mdit/plugin-alert'
 import { attrs } from '@mdit/plugin-attrs'
 import { imgLazyload } from '@mdit/plugin-img-lazyload'
@@ -21,12 +21,12 @@ import linkAttributes from 'markdown-it-link-attributes'
 import magicLink from 'markdown-it-magic-link'
 import anchor from 'markdown-it-anchor'
 import {
-  transformerNotationDiff,
-  transformerNotationHighlight,
-  transformerNotationWordHighlight,
-  transformerNotationFocus,
   transformerMetaHighlight,
   transformerMetaWordHighlight,
+  transformerNotationDiff,
+  transformerNotationFocus,
+  transformerNotationHighlight,
+  transformerNotationWordHighlight,
   transformerRemoveNotationEscape
 } from '@shikijs/transformers'
 import { transformerColorizedBrackets } from '@shikijs/colorized-brackets'
@@ -68,7 +68,10 @@ export default defineConfig({
       imports: [
         'vue',
         '@vueuse/core',
-        VueRouterAutoImports
+        VueRouterAutoImports,
+        {
+          pinia: ['defineStore', 'storeToRefs']
+        }
       ],
       dts: true,
       dirs: ['./src/composables'],

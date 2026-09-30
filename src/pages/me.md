@@ -25,7 +25,7 @@ https://github.com/unocss/unocss/pull/5039#issue-3780837325
 ## USAGE
 
 ```bash
-pnpm dlx degit naiheyoung/vitue-lite [package-name]
+pnpm dlx degit naiheyoung/vitue-lite [project-name]
 ```
 
 ## USED
