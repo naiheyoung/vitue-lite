@@ -6,10 +6,10 @@
   --prose-pre-code-padding-inline: 1.5rem;
   --prose-pre-radius: 0.5rem;
   --prose-diff-add-color: #3dd68c;
-  --prose-diff-add-bg-color: rgb(61 214 140 / 0.18);
+  --prose-diff-add-bgColor: rgb(61 214 140 / 0.18);
   --prose-diff-remove-color: #cb7676;
-  --prose-diff-remove-bg-color: rgb(203 118 118 / 0.18);
-  --prose-highlighted-bg-color: rgb(136 136 136 / 0.13);
+  --prose-diff-remove-bgColor: rgb(203 118 118 / 0.18);
+  --prose-highlighted-bgColor: rgb(136 136 136 / 0.13);
   --prose-l-highlighted-word-color: #ff8282;
   --prose-highlighted-word-color: #e6a817;
   --prose-focused-opacity: 0.7;
@@ -17,6 +17,8 @@
   --prose-li-fg: var(--colors-pink-rgb);
   --prose-hr-block: 1.5rem;
   --prose-hr-fg: rgb(var(--colors-d-rgb) / 0.65);
+  --prose-inline-code-color: #fb723c;
+  --prose-inline-code-bgColor: #aaaaaa18;
 }
 
 .prose h1 {
@@ -102,7 +104,7 @@ html.dark .prose .has-diff span.diff {
 }
 
 .prose .has-diff span.diff.add {
-  background-color: var(--prose-diff-add-bg-color);
+  background-color: var(--prose-diff-add-bgColor);
 
   &::before {
     content: '+';
@@ -112,7 +114,7 @@ html.dark .prose .has-diff span.diff {
 
 .prose .has-diff span.diff.remove {
   opacity: 0.75;
-  background-color: var(--prose-diff-remove-bg-color);
+  background-color: var(--prose-diff-remove-bgColor);
 
   &::before {
     content: '-';
@@ -126,7 +128,7 @@ html.dark .prose .has-diff span.diff.remove {
 
 .prose .has-highlighted span.highlighted,
 .prose span.highlighted {
-  background-color: var(--prose-highlighted-bg-color);
+  background-color: var(--prose-highlighted-bgColor);
   transition: background-color 0.35s;
   width: calc(100% + (var(--prose-pre-code-padding-inline) * 2));
   display: inline-block;
@@ -164,13 +166,13 @@ html.dark .prose .shiki span.highlighted-word {
 }
 
 .prose mark,
-.prose code:not(.shiki code, .n) {
-  background-color: #fe5a1d;
+.prose code:not(.shiki code, .n, [class*='language-']) {
+  background-color: var(--prose-inline-code-bgColor);
   border-radius: 3px;
   padding: 1px 3px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: marktext;
+  color: var(--prose-inline-code-color);
 }
 
 .prose blockquote {
