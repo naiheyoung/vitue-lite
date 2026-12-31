@@ -8,8 +8,8 @@ import { VueRouterAutoImports } from 'unplugin-vue-router'
 import VueRouter from 'unplugin-vue-router/vite'
 import { defineConfig } from 'vite'
 import Markdown from 'unplugin-vue-markdown/vite'
-import { fromHighlighter } from '@shikijs/markdown-it/core'
-import { codeBreakTransformer, highlighter } from './src/composables/highlighter'
+import { codeBreakTransformer } from './src/composables/transformer'
+import Shiki from '@shikijs/markdown-exit'
 import { alert } from '@mdit/plugin-alert'
 import { attrs } from '@mdit/plugin-attrs'
 import { imgLazyload } from '@mdit/plugin-img-lazyload'
@@ -105,7 +105,7 @@ export default defineConfig({
         ruby,
         emoji,
         beautifulLink,
-        fromHighlighter(highlighter, {
+        Shiki({
           themes: {
             light: 'vitesse-light',
             dark: 'vitesse-dark'
