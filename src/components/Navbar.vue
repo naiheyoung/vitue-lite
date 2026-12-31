@@ -32,14 +32,7 @@
       i-carbon:sun
       icon-btn
       to="/"
-      @click="
-        useThemeSwitchAnime(
-          $event,
-          () => isDark,
-          () => toggleDark(),
-          350
-        )
-      " />
+      @click="useThemeSwitchAnime($event, toggleDark, 350)" />
     <a
       href="https://github.com/naiheyoung/vitue-lite"
       i-carbon:logo-github

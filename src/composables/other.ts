@@ -1,10 +1,11 @@
 const THEME_SWITCH_STYLE_ID = '__theme_switch_view_transition_style__'
 
+let animation: Animation
+
 export function useThemeSwitchAnime(
   event: MouseEvent,
-  isDark: () => boolean,
   callback: () => void,
-  delay: number = 750,
+  duration: number = 750,
   fn?: Function
 ) {
   if (!document.startViewTransition) {
@@ -12,49 +13,56 @@ export function useThemeSwitchAnime(
     return
   }
 
-  if (!document.getElementById(THEME_SWITCH_STYLE_ID)) {
-    const css = `
-    ::view-transition-image-pair(root) {
-      isolation: auto;
-    }
+  animation?.cancel()
 
+  const css = `
+    ::view-transition-group(root),
     ::view-transition-old(root),
     ::view-transition-new(root) {
       animation: none;
-      mix-blend-mode: normal;
     }
 
-    .dark::view-transition-new(root) {
-      z-index: 999;
-    }
-
-    ::view-transition-new(root) {
+    ::view-transition-old(root) {
       z-index: -1;
     }
+
+    .dark::view-transition-old(root) {
+      z-index: 1;
+    }
     `
-    const style = document.createElement('style')
-    style.id = THEME_SWITCH_STYLE_ID
-    style.textContent = css
-    document.head.appendChild(style)
-  }
+  const style = document.createElement('style')
+  style.id = THEME_SWITCH_STYLE_ID
+  style.textContent = css
+  document.head.appendChild(style)
 
   const x = event.clientX
   const y = event.clientY
 
-  const endRadio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
 
-  const viewTransition = document.startViewTransition(callback)
+  const transition = document.startViewTransition(callback)
 
-  viewTransition.ready.then(() => {
-    const effect = [`circle(0px at ${x}px ${y}px)`, `circle(${endRadio}px at ${x}px ${y}px)`]
-    document.documentElement.animate(
-      { clipPath: isDark() ? effect : effect.reverse() },
-      {
-        duration: delay,
-        easing: 'ease-in-out',
-        fill: 'forwards',
-        pseudoElement: isDark() ? '::view-transition-new(root)' : '::view-transition-old(root)'
-      }
-    )
+  const keyframes = [
+    {
+      clipPath: `circle(0px at ${x}px ${y}px)`
+    },
+    {
+      clipPath: `circle(${radius}px at ${x}px ${y}px)`
+    }
+  ]
+
+  const is = document.documentElement.classList.contains('dark')
+
+  transition.ready.then(() => {
+    animation = document.documentElement.animate(is ? keyframes : keyframes.reverse(), {
+      duration,
+      fill: 'forwards',
+      pseudoElement: is ? '::view-transition-new(root)' : '::view-transition-old(root)'
+    })
+  })
+
+  transition.finished.then(() => {
+    animation.cancel()
+    document.head.removeChild(style)
   })
 }
