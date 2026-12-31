@@ -1,0 +1,5 @@
+allowBuilds:
+  pnpm: false
+  
+minimumReleaseAgeExclude:
+  - markdown-it-beautiful-link@0.0.4

@@ -96,47 +96,48 @@ export default defineConfig({
         linkify: true,
         quotes: '""\'\''
       },
-      markdownItSetup: md => {
-        md.use(
-          fromHighlighter(highlighter, {
-            themes: {
-              light: 'vitesse-light',
-              dark: 'vitesse-dark'
-            },
-            defaultColor: false,
-            transformers: [
-              codeBreakTransformer,
-              transformerNotationDiff(),
-              transformerNotationHighlight(),
-              transformerNotationWordHighlight(),
-              transformerNotationFocus(),
-              transformerMetaHighlight(),
-              transformerMetaWordHighlight(),
-              transformerRemoveNotationEscape(),
-              transformerColorizedBrackets({
-                explicitTrigger: true
-              })
-            ]
-          })
-        )
-          .use(alert)
-          .use(attrs)
-          .use(imgLazyload)
-          .use(obsidianImgSize)
-          .use(mark)
-          .use(ruby)
-          .use(emoji)
-          .use(linkAttributes, {
-            matcher: (link: string) => /^https?:\/\//.test(link),
-            attrs: {
-              target: '_blank',
-              rel: 'noopener'
-            }
-          })
-          .use(magicLink, {
+      markdownUses: [
+        alert,
+        attrs,
+        imgLazyload,
+        obsidianImgSize,
+        mark,
+        ruby,
+        emoji,
+        beautifulLink,
+        fromHighlighter(highlighter, {
+          themes: {
+            light: 'vitesse-light',
+            dark: 'vitesse-dark'
+          },
+          defaultColor: false,
+          transformers: [
+            codeBreakTransformer,
+            transformerNotationDiff(),
+            transformerNotationHighlight(),
+            transformerNotationWordHighlight(),
+            transformerNotationFocus(),
+            transformerMetaHighlight(),
+            transformerMetaWordHighlight(),
+            transformerRemoveNotationEscape(),
+            transformerColorizedBrackets({
+              explicitTrigger: true
+            })
+          ]
+        })
+      ],
+      markdownSetup: md => {
+        md.use(linkAttributes as unknown as Parameters<typeof md.use>[0], {
+          matcher: (link: string) => /^https?:\/\//.test(link),
+          attrs: {
+            target: '_blank',
+            rel: 'noopener'
+          }
+        })
+          .use(magicLink as unknown as Parameters<typeof md.use>[0], {
             linksMap: {}
           })
-          .use(anchor, {
+          .use(anchor as unknown as Parameters<typeof md.use>[0], {
             level: [1, 2, 3, 4],
             slugify: (s: string) => {
               if (/{{frontmatter\..*/.test(s)) {
@@ -145,8 +146,7 @@ export default defineConfig({
               return s.toLowerCase()
             }
           })
-          .use(beautifulLink)
-          .use(codeSnippet, {
+          .use(codeSnippet as unknown as Parameters<typeof md.use>[0], {
             resolvePath: (filePath: string) => filePath.replace('~', 'src')
           })
       }
