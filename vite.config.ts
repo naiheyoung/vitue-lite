@@ -36,7 +36,7 @@ import codeSnippet from 'markdown-it-code-snippet'
 export default defineConfig({
   resolve: {
     alias: {
-      '~': path.resolve(__dirname, 'src')
+      '~': path.resolve(import.meta.dirname, 'src')
     }
   },
   build: {
